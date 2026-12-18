@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jyotipada Behera | EDA, VLSI Verification &amp; RTL Design</title>
-<meta name="description" content="Portfolio of Jyotipada Behera — Computer Science &amp; Technology (CST) Undergraduate at IIEST Shibpur specializing in EDA, VLSI Verification, Synthesizable Verilog RTL Design, C++, and Generative AI." />
+<title>Jyotipada Behera | Digital IC Design, RTL Verification &amp; AI-for-EDA</title>
+<meta name="description" content="Portfolio of Jyotipada Behera — Computer Science &amp; Technology (CST) Undergraduate at IIEST Shibpur specializing in Digital IC Design, RTL Verification, Synthesizable Verilog HDL, C++, Python, and Applied Generative AI for EDA." />
 <link rel="canonical" href="https://jyotipada-behera.github.io/Jyotipada-Behera/" />
 
 <meta property="og:type" content="profile" />
-<meta property="og:title" content="Jyotipada Behera | EDA, VLSI Verification &amp; RTL Design" />
-<meta property="og:description" content="CST Undergraduate @ IIEST Shibpur ('29) | Systems C++, Synthesizable Verilog HDL, 16-bit ALU Design, ModelSim Verification &amp; GenAI for EDA." />
+<meta property="og:title" content="Jyotipada Behera | Digital IC Design, RTL Verification &amp; AI-for-EDA" />
+<meta property="og:description" content="CST Undergraduate @ IIEST Shibpur ('29) | Synthesizable Verilog HDL (ALU, RegFile, Galois LFSR/CRC, Moore FSM), ModelSim Verification &amp; IBM Certified GenAI Engineering." />
 <meta property="og:url" content="https://jyotipada-behera.github.io/Jyotipada-Behera/" />
 <meta property="og:image" content="https://jyotipada-behera.github.io/Jyotipada-Behera/jyotipada-behera.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -22,7 +22,7 @@
   "name": "Jyotipada Behera",
   "url": "https://jyotipada-behera.github.io/Jyotipada-Behera/",
   "image": "https://jyotipada-behera.github.io/Jyotipada-Behera/jyotipada-behera.png",
-  "jobTitle": "EDA, VLSI Verification & RTL Design Student",
+  "jobTitle": "Digital IC Design, RTL Verification & AI-for-EDA Student",
   "alumniOf": {
     "@type": "CollegeOrUniversity",
     "name": "Indian Institute of Engineering Science and Technology (IIEST), Shibpur"
@@ -31,6 +31,7 @@
     "https://github.com/Jyotipada-Behera",
     "https://in.linkedin.com/in/jyotipadabehera",
     "https://www.youtube.com/@jyotipada-behera",
+    "https://www.skills.google/public_profiles/84cac1ab-4191-46b7-855c-30bd21661f59",
     "https://about.me/jyotipadabehera",
     "https://www.quora.com/profile/Jyotipada-Behera"
   ]
@@ -153,6 +154,7 @@ body {
   margin-bottom: 12px;
   color: #cbd5e1;
 }
+.list li:last-child { margin-bottom: 0; }
 .list li::before {
   content: "▹";
   position: absolute;
@@ -168,8 +170,35 @@ body {
   margin-top: 8px;
 }
 .project-box h3 { font-size: 1.1rem; margin-bottom: 8px; }
-.project-box h3 a { color: var(--accent); text-decoration: none; }
-.project-box h3 a:hover { text-decoration: underline; }
+.project-box h3 a, .cert-item h3 a { color: var(--accent); text-decoration: none; }
+.project-box h3 a:hover, .cert-item h3 a:hover { text-decoration: underline; }
+.project-desc { color: #cbd5e1; margin-bottom: 14px; }
+.demo-wrap { margin: 16px 0 14px; }
+.cert-list { display: grid; gap: 14px; }
+.cert-item {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.cert-item h3 { font-size: 1.02rem; color: #ffffff; }
+.cert-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.cert-item p {
+  color: #cbd5e1;
+  font-size: 0.93rem;
+}
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .badge {
   background: var(--accent-glow);
@@ -180,7 +209,8 @@ body {
   font-size: 0.82rem;
   font-weight: 600;
 }
-.stack-group { margin-bottom: 14px; }
+.stack-group { margin-bottom: 16px; }
+.stack-group:last-child { margin-bottom: 0; }
 .stack-label {
   font-size: 0.88rem;
   text-transform: uppercase;
@@ -192,6 +222,7 @@ body {
 @media (max-width: 640px) {
   .hero { flex-direction: column; text-align: center; padding: 24px; }
   .btn-row { justify-content: center; }
+  .cert-header { flex-direction: column; gap: 2px; }
 }
 </style>
 </head>
@@ -203,76 +234,121 @@ body {
 </div>
 <div class="hero-info">
 <h1>Jyotipada Behera</h1>
-<div class="subtitle">EDA, VLSI Verification &amp; RTL Design | C++, Verilog HDL, Python &amp; GenAI</div>
+<div class="subtitle">Digital IC Design, RTL Verification &amp; AI-for-EDA | Verilog HDL, C++, Python &amp; GenAI</div>
 <div class="meta">🎓 Computer Science &amp; Technology (CST) Undergraduate @ IIEST, Shibpur (’29) &nbsp;•&nbsp; 📍 Bengaluru / Kolkata, India</div>
 <div class="btn-row">
 <a class="btn btn-primary" href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">⚡ Verilog RTL Portfolio</a>
-<a class="btn btn-outline" href="https://github.com/Jyotipada-Behera" target="_blank" rel="noopener">💻 GitHub Profile</a>
+<a class="btn btn-outline" href="https://github.com/Jyotipada-Behera" target="_blank" rel="noopener">💻 GitHub</a>
 <a class="btn btn-outline" href="https://in.linkedin.com/in/jyotipadabehera" target="_blank" rel="noopener">🔗 LinkedIn</a>
 <a class="btn btn-outline" href="https://www.youtube.com/@jyotipada-behera" target="_blank" rel="noopener">▶️ YouTube</a>
 </div>
 </div>
 </header>
+
 <main class="grid">
 <section class="card">
 <h2>🔬 Engineering Focus &amp; About Me</h2>
 <ul class="list">
-<li><strong>Core Focus:</strong> Systems C++, Electronic Design Automation (EDA), ASIC / RTL Design, and VLSI Verification.</li>
-<li><strong>Current Work:</strong> Designing synthesizable <strong>Verilog HDL</strong> circuits, building a <strong>16-bit ALU</strong> with gate-level synthesis schematics, writing <strong>self-checking testbenches</strong>, and running functional verification simulations in <strong>ModelSim</strong>.</li>
-<li><strong>Research Goal:</strong> Bridging <strong>Generative AI / Prompt Engineering</strong> and <strong>EDA</strong> to automate RTL generation, assertion synthesis, and hardware verification workflows.</li>
+<li><strong>Focus:</strong> Digital IC Design (RTL-to-GDSII), Design Verification, Systems C++, and Applied Generative AI for Electronic Design Automation (EDA).</li>
+<li><strong>Currently Building:</strong> Synthesizable <strong>Verilog HDL</strong> modules and self-checking testbenches in <strong>ModelSim</strong>, progressing into <strong>TCL/SDC timing constraints, Static Timing Analysis (STA), UART, and Async FIFO / CDC</strong> before transitioning to a local open-source ASIC flow (<strong>SystemVerilog, Verilator, cocotb, Yosys, OpenSTA, OpenROAD</strong>).</li>
+<li><strong>Direction:</strong> Combining <strong>Digital Hardware Architecture</strong> (quantized NPU datapaths) with <strong>Agentic GenAI</strong> (tool-calling RTL debug, coverage, and timing-closure copilots).</li>
 </ul>
 </section>
+
 <section class="card">
 <h2>🛠️ Featured Hardware &amp; RTL Repository</h2>
 <div class="project-box">
 <h3><a href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">Jyotipada-Behera / Verilog ↗</a></h3>
-<p style="color: #cbd5e1; margin-bottom: 12px;">Synthesizable Verilog RTL design and VLSI verification labs by Jyotipada Behera:</p>
+<p class="project-desc">Synthesizable Verilog HDL blocks and self-checking verification benches:</p>
 <ul class="list">
-  <div style="margin: 14px 0;">
-  <a class="btn btn-outline" href="https://www.youtube.com/watch?v=poTOcCqhMlc" target="_blank" rel="noopener">▶️ Watch 16-Bit ALU Simulation Demo (1:13)</a>
-</div>
-<li><strong>16-Bit ALU Design:</strong> Synthesizable RTL implementation, gate-level synthesis schematic, and 100 KHz functional simulation in ModelSim.</li>
-<li><strong>RTL Modules &amp; Self-Checking Testbenches:</strong> Digital logic counters, modular combinational/sequential blocks, automated testbench verification, and waveform analysis.</li>
+<li><strong>Automatic Garage Door Controller (Moore FSM):</strong> 3-state controller with decoupled next-state/output logic, async active-low reset, and 50 MHz self-checking testbench (<code>11/11 PASSED</code>).</li>
+<li><strong>8-Bit Galois LFSR / Serial CRC Generator:</strong> Variable-length (1–4 byte) serial CRC engine with file-driven 10 MHz verification (<code>10/10 PASSED</code>).</li>
+<li><strong>8×16 Register File:</strong> Shared 3-bit address bus and 16-bit read/write paths verified at 100 MHz.</li>
+<li><strong>Modular 16-Bit Signed ALU:</strong> Parameterized arithmetic, logic, comparison, and shift sub-blocks with gate-level synthesis schematic and 28-case 100 kHz verification.</li>
 </ul>
+<div class="demo-wrap">
+<a class="btn btn-outline" href="https://www.youtube.com/watch?v=poTOcCqhMlc" target="_blank" rel="noopener">▶️ Watch 16-Bit ALU ModelSim Demo (1:13)</a>
+</div>
 <div class="badges">
 <span class="badge">Verilog HDL</span>
 <span class="badge">RTL Design</span>
-<span class="badge">VLSI Verification</span>
+<span class="badge">Moore FSM</span>
+<span class="badge">Galois LFSR / CRC</span>
+<span class="badge">Self-Checking Testbenches</span>
 <span class="badge">ModelSim</span>
 <span class="badge">Gate-Level Synthesis</span>
-<span class="badge">EDA</span>
 </div>
 </div>
 </section>
+
 <section class="card">
-<h2>⚙️ Tech Stack &amp; Certifications</h2>
+<h2>🎓 Certifications &amp; Coursework</h2>
+<div class="cert-list">
+<div class="cert-item">
+<div class="cert-header">
+<h3><a href="https://www.coursera.org/account/accomplishments/specialization/44D22GSGC5QB" target="_blank" rel="noopener">IBM Generative AI Engineering Professional Certificate ↗</a></h3>
+<span class="cert-meta">Coursera • Completed Dec 2026 (16 Courses)</span>
+</div>
+<p>Covers Transformer language modeling, LLM fine-tuning (<strong>PyTorch</strong> &amp; <strong>Hugging Face Transformers</strong>), <strong>AI Agents &amp; RAG with LangChain</strong>, deep learning (<strong>Keras</strong>), machine learning, data analysis, prompt engineering, and deploying AI apps with <strong>Python &amp; Flask</strong>.</p>
+</div>
+
+<div class="cert-item">
+<div class="cert-header">
+<h3><a href="https://www.skills.google/public_profiles/84cac1ab-4191-46b7-855c-30bd21661f59" target="_blank" rel="noopener">Google Cloud Skills Profile — Gold League (19 Skill Badges) ↗</a></h3>
+<span class="cert-meta">Google Skills • 2,529 Points</span>
+</div>
+<p>Hands-on labs including <em>Develop Gen AI Apps with Gemini and Streamlit</em> (function calling, Python SDK, Cloud Run/Docker), <em>Prompt Design in Agent Platform</em>, <em>Serverless Cloud Run &amp; API Gateway</em>, <em>Event-Driven Messaging (Pub/Sub)</em>, <em>Cloud Networking</em>, and <em>Speech &amp; Language APIs</em>.</p>
+</div>
+
+<div class="cert-item">
+<div class="cert-header">
+<h3>Complete Digital IC Design Flow: Concept to Silicon</h3>
+<span class="cert-meta">Udemy • In Progress</span>
+</div>
+<p>RTL design, self-checking verification, TCL constraints, Static Timing Analysis (STA), CDC/Async FIFO, logic synthesis, DFT, formal verification, and PnR concepts.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>⚙️ Tech Stack</h2>
 <div class="stack-group">
-<div class="stack-label">Languages &amp; Scripting</div>
+<div class="stack-label">Hardware &amp; EDA</div>
 <div class="badges">
 <span class="badge">Verilog HDL</span>
+<span class="badge">Tcl</span>
+<span class="badge">ModelSim (Intel FPGA)</span>
+<span class="badge">RTL Synthesis</span>
+<span class="badge">Gate-Level Simulation</span>
+<span class="badge">FSM &amp; Datapath Design</span>
+<span class="badge">Self-Checking Testbenches</span>
+</div>
+</div>
+<div class="stack-group">
+<div class="stack-label">AI, ML &amp; Cloud</div>
+<div class="badges">
+<span class="badge">PyTorch</span>
+<span class="badge">Hugging Face Transformers</span>
+<span class="badge">LangChain</span>
+<span class="badge">Keras</span>
+<span class="badge">RAG &amp; AI Agents</span>
+<span class="badge">LLM Fine-Tuning</span>
+<span class="badge">Prompt Engineering</span>
+<span class="badge">Gemini API</span>
+<span class="badge">Google Cloud (Cloud Run, Compute Engine, Pub/Sub, API Gateway)</span>
+</div>
+</div>
+<div class="stack-group">
+<div class="stack-label">Software &amp; Systems</div>
+<div class="badges">
 <span class="badge">C++</span>
 <span class="badge">C</span>
 <span class="badge">Python</span>
-<span class="badge">Tcl</span>
-</div>
-</div>
-<div class="stack-group">
-<div class="stack-label">EDA &amp; Hardware Verification</div>
-<div class="badges">
-<span class="badge">ModelSim (Intel FPGA)</span>
-<span class="badge">RTL Synthesis</span>
-<span class="badge">Self-Checking Testbenches</span>
-<span class="badge">Waveform Debugging</span>
-<span class="badge">Digital Logic Design</span>
-</div>
-</div>
-<div class="stack-group" style="margin-bottom: 0;">
-<div class="stack-label">Computer Science &amp; AI</div>
-<div class="badges">
+<span class="badge">Flask</span>
+<span class="badge">Docker</span>
 <span class="badge">Data Structures &amp; Algorithms (DSA)</span>
-<span class="badge">Object-Oriented Programming (OOP)</span>
-<span class="badge">Generative AI &amp; Prompt Engineering</span>
-<span class="badge">IBM &amp; Google Cloud Certified</span>
+<span class="badge">OOP</span>
+<span class="badge">Linux</span>
 </div>
 </div>
 </section>
