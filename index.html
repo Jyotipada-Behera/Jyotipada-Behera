@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Jyotipada Behera — Digital IC Design &amp; AI-for-EDA</title>
-<meta name="description" content="Jyotipada Behera — CST Undergraduate at IIEST Shibpur focusing on Digital IC Design, Verilog RTL Verification, Systems C++, and Applied Generative AI for EDA." />
+<meta name="description" content="Jyotipada Behera — CST Undergraduate at IIEST Shibpur building synthesizable Verilog RTL, hardware verification benches, and applied Generative AI for EDA." />
 <link rel="canonical" href="https://jyotipada-behera.github.io/Jyotipada-Behera/" />
 
 <meta property="og:type" content="profile" />
 <meta property="og:title" content="Jyotipada Behera — Digital IC Design &amp; AI-for-EDA" />
-<meta property="og:description" content="CST Undergraduate @ IIEST Shibpur ('29) | Verilog HDL, ModelSim Verification, Systems C++, and IBM Certified GenAI Engineering." />
+<meta property="og:description" content="CST Undergraduate @ IIEST Shibpur ('29) | Synthesizable Verilog HDL, ModelSim Verification &amp; IBM Certified GenAI Engineering." />
 <meta property="og:url" content="https://jyotipada-behera.github.io/Jyotipada-Behera/" />
 <meta property="og:image" content="https://jyotipada-behera.github.io/Jyotipada-Behera/jyotipada-behera.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -17,7 +17,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
 <script type="application/ld+json">
 {
@@ -44,446 +44,1106 @@
 
 <style>
 :root {
-  --bg: #ffffff;
-  --text: #111827;
-  --secondary: #4b5563;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --subtle: #f9fafb;
-  --accent: #0f4c81;
+  --bg: #1b1f24;
+  --bg-alt: #21262e;
+  --bubble: #282e38;
+  --bubble-hover: #2e3541;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --text: #ffffff;
+  --text-soft: #c3cad5;
+  --muted: #8b95a5;
+  --blue: #075fe4;
+  --blue-hover: #1d72f5;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-theme="dark"] {
-  --bg: #111317;
-  --text: #f3f4f6;
-  --secondary: #a1a8b3;
-  --muted: #7b8494;
-  --line: #232730;
-  --subtle: #181b21;
-  --accent: #7cb3ff;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--text);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.65;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, .display {
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.025em;
+}
+
 .mono {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 
 a {
-  color: var(--text);
+  color: inherit;
   text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-.page {
-  max-width: 1120px;
+.container {
+  max-width: 1280px;
   width: 100%;
   margin: 0 auto;
-  padding: 56px 48px 72px;
+  padding: 0 40px;
 }
 
-/* Header */
-.header {
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+  background: rgba(27, 31, 36, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--border);
+}
+
+.nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid var(--line);
+  width: 100%;
 }
 
-.identity {
-  display: flex;
+.brand {
+  display: inline-flex;
   align-items: center;
-  gap: 22px;
+  gap: 10px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
-.avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 1px solid var(--line);
-  flex-shrink: 0;
-}
-
-.identity h1 {
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-}
-
-.tagline {
-  color: var(--secondary);
-  margin-top: 4px;
-  font-size: 0.98rem;
-}
-
-.meta {
-  color: var(--muted);
-  font-size: 0.87rem;
-  margin-top: 3px;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+.brand-mark {
+  color: var(--blue);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 1.15rem;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font-size: 0.9rem;
+  gap: 34px;
+}
+
+.nav-links a {
+  font-size: 0.96rem;
   font-weight: 500;
+  color: var(--text-soft);
+  transition: color 0.2s ease;
 }
 
-.theme-btn {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 5px 11px;
-  font-size: 0.8rem;
-  font-family: inherit;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.theme-btn:hover {
+.nav-links a:hover {
   color: var(--text);
-  border-color: var(--muted);
 }
 
-/* Two-Column Swiss Sections */
-.section {
+/* Hero Section (Developer X inspired 3-part balance) */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px;
+  position: relative;
+}
+
+.hero-grid {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 40px;
-  padding: 36px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: 1.15fr 0.88fr 0.82fr;
+  gap: 48px;
+  align-items: center;
 }
 
-.section:last-of-type {
-  border-bottom: none;
+.hero-bar {
+  width: 72px;
+  height: 5px;
+  background: var(--text);
+  border-radius: 99px;
+  margin-bottom: 28px;
 }
 
-.section-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  padding-top: 4px;
+.hero-left h1 {
+  font-size: clamp(2.8rem, 4.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 22px;
 }
 
-.about-text {
-  color: var(--secondary);
-  max-width: 68ch;
-  font-size: 0.98rem;
+.hero-left p {
+  font-size: 1.08rem;
+  color: var(--text-soft);
+  max-width: 430px;
+  margin-bottom: 42px;
 }
 
-.about-text strong {
-  color: var(--text);
-  font-weight: 500;
+.scroll-orb {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.35s var(--ease-out), background-color 0.25s ease, box-shadow 0.35s var(--ease-out);
+  box-shadow: 0 12px 30px rgba(7, 95, 228, 0.35);
 }
 
-/* Clean Rows */
-.repo-head {
+.scroll-orb:hover {
+  background: var(--blue-hover);
+  transform: translateY(4px) scale(1.08);
+  box-shadow: 0 18px 40px rgba(7, 95, 228, 0.5);
+}
+
+.scroll-orb svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.scroll-orb:hover svg {
+  transform: translateY(3px);
+}
+
+/* Center Sculpted Portrait */
+.hero-portrait-wrap {
   display: flex;
-  align-items: baseline;
+  justify-content: center;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--bubble);
+  border: 1px solid var(--border);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+  transition: transform 0.45s var(--ease-out), border-color 0.3s ease;
+}
+
+.portrait-frame:hover {
+  transform: translateY(-6px) scale(1.025);
+  border-color: var(--border-hover);
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.portrait-frame:hover img {
+  transform: scale(1.04);
+}
+
+.portrait-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(27, 31, 36, 0.72) 0%, rgba(27, 31, 36, 0.08) 42%, transparent 70%);
+  pointer-events: none;
+}
+
+.portrait-caption {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.repo-head h2 {
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.inline-actions {
-  display: flex;
-  gap: 18px;
-  font-size: 0.88rem;
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 500;
 }
 
-.item-list {
-  list-style: none;
+.live-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+}
+
+/* Hero Right Column (Developer X Info Stack) */
+.hero-right {
   display: flex;
   flex-direction: column;
 }
 
-.item-row {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) auto;
-  gap: 20px;
-  align-items: baseline;
-  padding: 13px 0;
-  border-top: 1px solid var(--line);
+.hero-block {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.item-row:first-child {
-  border-top: none;
+.hero-block:first-child {
   padding-top: 0;
 }
 
-.item-title {
-  font-weight: 500;
+.hero-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.eyebrow-small {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--text);
+  margin-bottom: 10px;
 }
 
-.item-desc {
-  color: var(--secondary);
-  font-size: 0.92rem;
+.hero-block p {
+  font-size: 0.96rem;
+  color: var(--text-soft);
+  margin-bottom: 16px;
 }
 
-.item-meta {
-  font-size: 0.8rem;
-  color: var(--muted);
-  white-space: nowrap;
+.underline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text);
+  padding-bottom: 5px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+  transition: border-color 0.25s ease, color 0.25s ease;
 }
 
-/* Credentials */
-.cred-list {
+.underline-link span {
+  display: inline-block;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.underline-link:hover {
+  border-bottom-color: var(--blue);
+  color: #ffffff;
+}
+
+.underline-link:hover span {
+  transform: translateX(5px);
+}
+
+.social-row {
   display: flex;
-  flex-direction: column;
-  gap: 22px;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
 }
 
-.cred-top {
+.social-row a {
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.25s var(--ease-out);
+}
+
+.social-row a:hover {
+  color: var(--text);
+  transform: translateY(-3px) scale(1.12);
+}
+
+/* Alternating Full-Width Sections */
+.band {
+  padding: 110px 0;
+}
+
+.band-alt {
+  background: var(--bg-alt);
+}
+
+.section-tag {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 14px;
+}
+
+.section-tag .slash {
+  color: var(--blue);
+  margin-right: 6px;
+}
+
+.section-top {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 32px;
+  margin-bottom: 52px;
   flex-wrap: wrap;
 }
 
-.cred-title {
-  font-weight: 500;
-  font-size: 0.98rem;
+.section-top h2 {
+  font-size: clamp(2rem, 3.3vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  max-width: 620px;
 }
 
-.cred-date {
+/* Scroll-Reveal Wrapper (Slides up out of thin air) */
+.reveal {
+  opacity: 0;
+  transform: translateY(52px) scale(0.96);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.delay-1 { transition-delay: 0.08s; }
+.delay-2 { transition-delay: 0.16s; }
+.delay-3 { transition-delay: 0.24s; }
+
+/* Interactive Floating Bubbles (Smooth Zoom on Hover) */
+.bubble {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  background: var(--bubble);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 34px;
+  transition: transform 0.38s var(--ease-out),
+              background-color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.38s var(--ease-out);
+  will-change: transform;
+}
+
+.bubble:hover {
+  transform: translateY(-8px) scale(1.032);
+  background: var(--bubble-hover);
+  border-color: var(--border-hover);
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.36);
+}
+
+/* About Band */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about-copy h2 {
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.about-copy p {
+  font-size: 1.08rem;
+  color: var(--text-soft);
+  max-width: 540px;
+  margin-bottom: 28px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stat-bubble {
+  padding: 28px 30px;
+}
+
+.stat-bubble.wide {
+  grid-column: 1 / -1;
+}
+
+.stat-num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.stat-num span {
+  color: var(--blue);
+}
+
+.stat-label {
+  font-size: 0.96rem;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+/* Portfolio 2x2 Bubbles */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.bubble-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+
+.chip-pass {
+  color: #7ee787;
+  background: rgba(46, 160, 67, 0.14);
+  border-color: rgba(46, 160, 67, 0.3);
+}
+
+.arrow-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, transform 0.3s var(--ease-out);
+}
+
+.bubble:hover .arrow-circle {
+  background: var(--blue);
+  transform: rotate(45deg);
+}
+
+.bubble h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.bubble p {
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+.bubble-foot {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Credentials & Skills 3-Column Bubbles */
+.three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cred-meta {
   font-size: 0.82rem;
   color: var(--muted);
-  white-space: nowrap;
+  margin-bottom: 14px;
 }
 
-.cred-desc {
-  color: var(--secondary);
-  font-size: 0.92rem;
-  margin-top: 3px;
+.skill-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(7, 95, 228, 0.16);
+  color: #5b9dff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
 }
 
-/* Skills */
-.skill-list {
+.skill-tags {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
 }
 
-.skill-row {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: 20px;
-  align-items: baseline;
-}
-
-.skill-cat {
+.skill-tags span {
+  font-size: 0.88rem;
   font-weight: 500;
-  font-size: 0.92rem;
-  color: var(--text);
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 6px 13px;
+  border-radius: 999px;
 }
 
-.skill-val {
-  color: var(--secondary);
-  font-size: 0.93rem;
+/* Closing CTA & Footer */
+.cta-band {
+  padding: 96px 0 64px;
+  border-top: 1px solid var(--border);
 }
 
-/* Footer */
-.footer {
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
+.cta-grid {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cta-grid h2 {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.12;
+  max-width: 520px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--blue);
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 18px 32px;
+  border-radius: 999px;
+  transition: transform 0.35s var(--ease-out), background-color 0.25s ease, box-shadow 0.35s var(--ease-out);
+  box-shadow: 0 12px 30px rgba(7, 95, 228, 0.3);
+}
+
+.cta-btn:hover {
+  background: var(--blue-hover);
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 20px 40px rgba(7, 95, 228, 0.45);
+}
+
+.footer-bottom {
+  padding-top: 32px;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  font-size: 0.84rem;
+  gap: 16px;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
-@media (max-width: 860px) {
-  .page { padding: 32px 20px 56px; }
-  .header { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .section { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
-  .item-row { grid-template-columns: 1fr; gap: 4px; }
-  .skill-row { grid-template-columns: 1fr; gap: 2px; }
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bubble, .scroll-orb, .cta-btn, .portrait-frame {
+    transition: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .hero-right {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .hero-block {
+    padding: 0;
+    border-bottom: none;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .three-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding: 0 22px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .hero {
+    min-height: auto;
+    padding: 112px 0 64px;
+  }
+  .hero-grid,
+  .hero-right,
+  .portfolio-grid,
+  .three-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-portrait-wrap {
+    justify-content: flex-start;
+  }
+  .portrait-frame {
+    max-width: 280px;
+  }
+  .band {
+    padding: 76px 0;
+  }
+  .bubble {
+    padding: 26px;
+  }
 }
 </style>
 </head>
 <body>
-<div class="page">
 
-  <header class="header">
-    <div class="identity">
-      <img class="avatar" src="https://jyotipada-behera.github.io/Jyotipada-Behera/jyotipada-behera.png" alt="Jyotipada Behera" width="72" height="72" />
-      <div>
-        <h1>Jyotipada Behera</h1>
-        <div class="tagline">Digital IC Design, RTL Verification &amp; AI-for-EDA</div>
-        <div class="meta">B.Tech CST, IIEST Shibpur ('29) · Bengaluru / Kolkata, India</div>
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span>Jyotipada</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#skills">Skills</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-left reveal is-visible">
+      <div class="hero-bar"></div>
+      <h1>I'm Jyotipada, a Digital IC &amp; AI Engineer</h1>
+      <p>CST undergrad at IIEST Shibpur building synthesizable Verilog hardware and agentic AI workflows for EDA.</p>
+      <a class="scroll-orb" href="#about" aria-label="Scroll to About">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero-portrait-wrap reveal delay-1 is-visible">
+      <div class="portrait-frame">
+        <img src="https://jyotipada-behera.github.io/Jyotipada-Behera/jyotipada-behera.png" alt="Jyotipada Behera" />
+        <div class="portrait-fade"></div>
+        <div class="portrait-caption">
+          <span class="live-dot">IIEST Shibpur '29</span>
+          <span class="mono">BLR / CCU</span>
+        </div>
       </div>
     </div>
 
-    <div class="header-right">
-      <nav class="nav-links" aria-label="Profile Links">
+    <div class="hero-right reveal delay-2 is-visible">
+      <div class="hero-block">
+        <div class="eyebrow-small">About Me</div>
+        <p>Focused on RTL-to-GDSII digital design, verification, and AI-driven hardware tooling.</p>
+        <a class="underline-link" href="#about">Learn More <span>&rarr;</span></a>
+      </div>
+
+      <div class="hero-block">
+        <div class="eyebrow-small">My Work</div>
+        <p>Verified ALUs, register files, Galois LFSR/CRC engines, and Moore FSMs in ModelSim.</p>
+        <a class="underline-link" href="#portfolio">Browse Portfolio <span>&rarr;</span></a>
+      </div>
+
+      <div class="hero-block">
+        <div class="eyebrow-small">Follow Me</div>
+        <div class="social-row">
+          <a href="https://github.com/Jyotipada-Behera" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>
+          </a>
+          <a href="https://in.linkedin.com/in/jyotipadabehera" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM8 19H5V9h3v10zM6.5 7.73c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zM20 19h-3v-5.6c0-3.37-4-3.11-4 0V19h-3V9h3v1.77c1.4-2.59 7-2.78 7 2.48V19z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@jyotipada-behera" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.57V8.43L15.82 12l-6.07 3.57z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="band band-alt" id="about">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <div class="section-tag"><span class="slash">/</span>About Me</div>
+      <h2>Bridging silicon design with generative AI.</h2>
+      <p>I design clean, synthesizable Verilog blocks with self-checking verification benches—moving toward an open-source Linux ASIC flow (SystemVerilog, Verilator, cocotb, Yosys, and OpenSTA).</p>
+      <a class="underline-link" href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">Explore Verilog Repo <span>&rarr;</span></a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="bubble stat-bubble">
+          <div class="stat-num">4<span>+</span></div>
+          <div class="stat-label">Verified RTL Blocks</div>
+        </div>
+      </div>
+      <div class="reveal delay-1">
+        <div class="bubble stat-bubble">
+          <div class="stat-num">16</div>
+          <div class="stat-label">IBM GenAI Courses</div>
+        </div>
+      </div>
+      <div class="reveal delay-2 stat-bubble-wrap" style="grid-column: 1 / -1;">
+        <div class="bubble stat-bubble">
+          <div class="stat-num">19<span>+</span></div>
+          <div class="stat-label">Google Cloud Skill Badges · Gold League</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="portfolio">
+  <div class="container">
+    <div class="section-top reveal">
+      <div>
+        <div class="section-tag"><span class="slash">/</span>My Portfolio</div>
+        <h2>Take a look at my verified RTL modules</h2>
+      </div>
+      <div style="display:flex; gap:26px; flex-wrap:wrap;">
+        <a class="underline-link" href="https://www.youtube.com/watch?v=poTOcCqhMlc" target="_blank" rel="noopener">Watch ALU Demo <span>&rarr;</span></a>
+        <a class="underline-link" href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">All on GitHub <span>&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="reveal">
+        <a class="bubble" href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">
+          <div>
+            <div class="bubble-top">
+              <div class="chip-row">
+                <span class="chip">Moore FSM</span>
+                <span class="chip chip-pass mono">11/11 PASS</span>
+              </div>
+              <span class="arrow-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <h3>Garage Door Controller</h3>
+            <p>3-state Moore FSM with decoupled combinational logic and asynchronous active-low reset.</p>
+          </div>
+          <div class="bubble-foot mono">
+            <span>50 MHz Simulation</span>
+            <span>ModelSim</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="reveal delay-1">
+        <a class="bubble" href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">
+          <div>
+            <div class="bubble-top">
+              <div class="chip-row">
+                <span class="chip">Galois LFSR</span>
+                <span class="chip chip-pass mono">10/10 PASS</span>
+              </div>
+              <span class="arrow-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <h3>8-Bit Serial CRC Engine</h3>
+            <p>Variable 1–4 byte serial LFSR verified against external hex input and expected output files.</p>
+          </div>
+          <div class="bubble-foot mono">
+            <span>10 MHz Simulation</span>
+            <span>File-Driven TB</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="reveal">
+        <a class="bubble" href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">
+          <div>
+            <div class="bubble-top">
+              <div class="chip-row">
+                <span class="chip">Memory Array</span>
+                <span class="chip chip-pass mono">VERIFIED</span>
+              </div>
+              <span class="arrow-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <h3>8×16 Register File</h3>
+            <p>Synchronous register array with shared 3-bit addressing and mutually exclusive read/write paths.</p>
+          </div>
+          <div class="bubble-foot mono">
+            <span>100 MHz Simulation</span>
+            <span>Self-Checking TB</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="reveal delay-1">
+        <a class="bubble" href="https://www.youtube.com/watch?v=poTOcCqhMlc" target="_blank" rel="noopener">
+          <div>
+            <div class="bubble-top">
+              <div class="chip-row">
+                <span class="chip">Datapath RTL</span>
+                <span class="chip chip-pass mono">28 CASES</span>
+              </div>
+              <span class="arrow-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <h3>Modular 16-Bit Signed ALU</h3>
+            <p>Parameterized arithmetic, logic, comparator, and shift sub-blocks with gate-level schematic.</p>
+          </div>
+          <div class="bubble-foot mono">
+            <span>100 kHz · Video Demo</span>
+            <span>Gate-Level Synth</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="credentials">
+  <div class="container">
+    <div class="section-top reveal">
+      <div>
+        <div class="section-tag"><span class="slash">/</span>Credentials</div>
+        <h2>Certifications &amp; training</h2>
+      </div>
+    </div>
+
+    <div class="three-grid">
+      <div class="reveal">
+        <a class="bubble" href="https://www.coursera.org/account/accomplishments/specialization/44D22GSGC5QB" target="_blank" rel="noopener">
+          <div>
+            <div class="cred-meta mono">Coursera · Dec 2026</div>
+            <h3>IBM Generative AI Engineering</h3>
+            <p>16-course program covering PyTorch, Transformers, LLM fine-tuning, RAG, AI Agents, and Flask.</p>
+          </div>
+          <div class="bubble-foot">
+            <span class="mono">16 Courses</span>
+            <span style="color:#fff; font-weight:600;">Verify &rarr;</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="reveal delay-1">
+        <a class="bubble" href="https://www.skills.google/public_profiles/84cac1ab-4191-46b7-855c-30bd21661f59" target="_blank" rel="noopener">
+          <div>
+            <div class="cred-meta mono">Google Skills · Gold League</div>
+            <h3>Google Cloud Skill Badges</h3>
+            <p>Gemini API &amp; Streamlit apps, Cloud Run with Docker, API Gateway, Pub/Sub, and Networking.</p>
+          </div>
+          <div class="bubble-foot">
+            <span class="mono">19 Badges</span>
+            <span style="color:#fff; font-weight:600;">Profile &rarr;</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="reveal delay-2">
+        <div class="bubble">
+          <div>
+            <div class="cred-meta mono">Udemy · In Progress</div>
+            <h3>Digital IC Design: Concept to Silicon</h3>
+            <p>Verilog RTL, TCL/SDC constraints, Static Timing Analysis, CDC/Async FIFO, DFT, and PnR.</p>
+          </div>
+          <div class="bubble-foot">
+            <span class="mono">ASIC Flow</span>
+            <span>Active Track</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="container">
+    <div class="section-top reveal">
+      <div>
+        <div class="section-tag"><span class="slash">/</span>My Skills</div>
+        <h2>My engineering toolkit</h2>
+      </div>
+    </div>
+
+    <div class="three-grid">
+      <div class="reveal">
+        <div class="bubble">
+          <div>
+            <div class="skill-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            </div>
+            <h3>Hardware &amp; EDA</h3>
+            <p>Synthesizable digital blocks, FSMs, and cycle-accurate verification.</p>
+          </div>
+          <div class="skill-tags">
+            <span>Verilog HDL</span>
+            <span>Tcl</span>
+            <span>ModelSim</span>
+            <span>RTL Synthesis</span>
+            <span>Testbenches</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal delay-1">
+        <div class="bubble">
+          <div>
+            <div class="skill-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+            </div>
+            <h3>AI &amp; Cloud</h3>
+            <p>Applied LLMs, agentic RAG pipelines, and cloud deployment.</p>
+          </div>
+          <div class="skill-tags">
+            <span>PyTorch</span>
+            <span>Transformers</span>
+            <span>LangChain</span>
+            <span>RAG &amp; Agents</span>
+            <span>Gemini API</span>
+            <span>Google Cloud</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal delay-2">
+        <div class="bubble">
+          <div>
+            <div class="skill-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Software &amp; Systems</h3>
+            <p>Systems programming, automation scripts, and Linux environments.</p>
+          </div>
+          <div class="skill-tags">
+            <span>C++</span>
+            <span>C</span>
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Docker</span>
+            <span>Linux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="cta-band band-alt">
+  <div class="container">
+    <div class="cta-grid reveal">
+      <h2>Interested in working together?</h2>
+      <a class="cta-btn" href="https://in.linkedin.com/in/jyotipadabehera" target="_blank" rel="noopener">
+        Connect on LinkedIn <span>&rarr;</span>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Jyotipada Behera</span>
+      <div style="display:flex; gap:24px;">
         <a href="https://github.com/Jyotipada-Behera" target="_blank" rel="noopener">GitHub</a>
         <a href="https://in.linkedin.com/in/jyotipadabehera" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://www.youtube.com/@jyotipada-behera" target="_blank" rel="noopener">YouTube</a>
-      </nav>
-      <button class="theme-btn" id="themeToggle" type="button">Dark</button>
+      </div>
     </div>
-  </header>
-
-  <main>
-    <section class="section">
-      <div class="section-label">About</div>
-      <p class="about-text">
-        Undergraduate focused on <strong>synthesizable RTL design</strong>, <strong>functional verification</strong>, and <strong>agentic AI for EDA</strong>. Currently building verified Verilog modules in ModelSim and moving toward an open-source Linux ASIC flow (SystemVerilog, Verilator, cocotb, Yosys, OpenSTA).
-      </p>
-    </section>
-
-    <section class="section">
-      <div class="section-label">Hardware &amp; RTL</div>
-      <div>
-        <div class="repo-head">
-          <h2><a href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">Jyotipada-Behera / Verilog ↗</a></h2>
-          <div class="inline-actions">
-            <a href="https://www.youtube.com/watch?v=poTOcCqhMlc" target="_blank" rel="noopener">16-Bit ALU Demo (1:13) ↗</a>
-            <a href="https://github.com/Jyotipada-Behera/Verilog" target="_blank" rel="noopener">Source Code ↗</a>
-          </div>
-        </div>
-
-        <ul class="item-list">
-          <li class="item-row">
-            <span class="item-title">Garage Door Controller</span>
-            <span class="item-desc">3-state Moore FSM with decoupled next-state/output logic and async active-low reset.</span>
-            <span class="item-meta mono">50 MHz · 11/11 pass</span>
-          </li>
-          <li class="item-row">
-            <span class="item-title">8-Bit Galois LFSR / CRC</span>
-            <span class="item-desc">Variable-length (1–4 byte) serial CRC generator verified against external hex vectors.</span>
-            <span class="item-meta mono">10 MHz · 10/10 pass</span>
-          </li>
-          <li class="item-row">
-            <span class="item-title">8×16 Register File</span>
-            <span class="item-desc">Synchronous memory array with shared 3-bit addressing and mutually exclusive R/W control.</span>
-            <span class="item-meta mono">100 MHz · verified</span>
-          </li>
-          <li class="item-row">
-            <span class="item-title">Modular 16-Bit Signed ALU</span>
-            <span class="item-desc">Parameterized arithmetic, logic, comparator, and shift units with gate-level schematic.</span>
-            <span class="item-meta mono">100 kHz · 28 cases</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-label">Credentials</div>
-      <div class="cred-list">
-        <div>
-          <div class="cred-top">
-            <a class="cred-title" href="https://www.coursera.org/account/accomplishments/specialization/44D22GSGC5QB" target="_blank" rel="noopener">IBM Generative AI Engineering Professional Certificate ↗</a>
-            <span class="cred-date mono">Coursera · Dec 2026</span>
-          </div>
-          <p class="cred-desc">16-course specialization covering PyTorch, Hugging Face Transformers, LLM fine-tuning, RAG, AI Agents with LangChain, and Flask deployment.</p>
-        </div>
-
-        <div>
-          <div class="cred-top">
-            <a class="cred-title" href="https://www.skills.google/public_profiles/84cac1ab-4191-46b7-855c-30bd21661f59" target="_blank" rel="noopener">Google Cloud Skills Profile — 19 Skill Badges ↗</a>
-            <span class="cred-date mono">Google Skills · Gold League</span>
-          </div>
-          <p class="cred-desc">Gemini API &amp; Streamlit apps, Docker on Cloud Run, API Gateway, Pub/Sub event workflows, and Cloud Networking.</p>
-        </div>
-
-        <div>
-          <div class="cred-top">
-            <span class="cred-title">Complete Digital IC Design Flow: Concept to Silicon</span>
-            <span class="cred-date mono">Udemy · In Progress</span>
-          </div>
-          <p class="cred-desc">Verilog RTL, self-checking testbenches, TCL/SDC constraints, STA, CDC/Async FIFO, synthesis, DFT, and PnR.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-label">Skills</div>
-      <div class="skill-list">
-        <div class="skill-row">
-          <span class="skill-cat">Hardware &amp; EDA</span>
-          <span class="skill-val">Verilog HDL, Tcl, ModelSim, RTL Synthesis, Gate-Level Simulation, FSM &amp; Datapath Design</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-cat">AI &amp; Cloud</span>
-          <span class="skill-val">PyTorch, Hugging Face Transformers, LangChain, RAG, AI Agents, Gemini API, Google Cloud</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-cat">Software &amp; Systems</span>
-          <span class="skill-val">C++, C, Python, Flask, Docker, Linux, Data Structures &amp; Algorithms</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>Jyotipada Behera</span>
-    <span>© 2026</span>
-  </footer>
-
-</div>
+  </div>
+</footer>
 
 <script>
-  const btn = document.getElementById('themeToggle');
-  const root = document.documentElement;
-  if (localStorage.getItem('theme') === 'dark') {
-    root.setAttribute('data-theme', 'dark');
-    btn.textContent = 'Light';
-  }
-  btn.addEventListener('click', () => {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    if (dark) {
-      root.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-      btn.textContent = 'Dark';
-    } else {
-      root.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-      btn.textContent = 'Light';
-    }
+  // Sticky glass navbar on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  // Smooth slide-up reveal out of thin air when scrolling
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.14,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+    observer.observe(el);
   });
 </script>
+
 </body>
 </html>
